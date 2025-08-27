@@ -2,6 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Models\Kategori;
+use App\Models\Ruangan;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -17,14 +19,13 @@ class BarangFactory extends Factory
     public function definition(): array
     {
         return [
-    'nama_barang' => fake()->word(),
-    'kode_inventaris' => fake()->unique()->bothify('INV-###'),
-    'kategori_id' => \App\Models\Kategori::factory(), // auto bikin kategori dan ambil id
-    'ruangan_id' => \App\Models\Ruangan::factory(),   // auto bikin ruangan dan ambil id
-    'tahun_pengadaan' => fake()->year(),
-    'sumber_dana' => fake()->randomElement(['APBD', 'Donasi', 'BOS', 'Rakyat']),
-    'kondisi' => fake()->randomElement(['Baik', 'Rusak Ringan', 'Rusak Berat']),
-    ];
-
+            'nama_barang' => fake()->word(),
+            'kode_inventaris' => fake()->word(),
+            'kategori_id' => Kategori::factory(),
+            'ruangan_id' => Ruangan::factory(),
+            'tahun_pengadaan' => fake()->randomNumber(),
+            'sumber_dana' => fake()->word(),
+            'kondisi' => fake()->word(),
+        ];
     }
 }

@@ -2,10 +2,11 @@
 
 namespace Database\Seeders;
 
+use App\Models\Bangunan;
 use App\Models\User;
+use App\Models\Tanah;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
@@ -14,19 +15,20 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'nama' => 'Test User',
-            'email' => 'test@example.com',
-            'role' => 'user',
-            'password' => Hash::make('user123'),
+        
+        $Tanah = Tanah::create([
+            'nama_tanah' => 'Tanah Contoh',
+            'kode_tanah' => 'TC001',
+            'luas' => 500,
+            'no_sertifikat' => 'SERT001',
         ]);
-        User::factory()->create([
-            'nama' => 'Test Admin',
-            'email' => 'admin@example.com',
-            'role' => 'admin',
-            'password' => Hash::make('admin123'),
+        
+        $this->call([
+            TanahSeeder::class,
+            RuanganSeeder::class,
+            BangunanSeeder::class,
+            KategoriSeeder::class,
+            BarangSeeder::class,
         ]);
     }
 }

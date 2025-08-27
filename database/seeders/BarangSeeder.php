@@ -13,7 +13,6 @@ class BarangSeeder extends Seeder
      */
     public function run(): void
     {
-        Barang::factory(1000)->create();
+        Barang::factory()->count(10)->create();
     }
 }
-?>
