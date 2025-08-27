@@ -2,20 +2,23 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Kategori extends Model
 {
-    /** @use HasFactory<\Database\Factories\KategoriFactory> */
     use HasFactory;
 
-    protected $table = 'kategoris';
+    protected $table = 'kategori';
+
+
     protected $fillable = [
-        'nama_kategori',
+        'nama_kategori'
     ];
 
-    function barang() {
+    // Relasi: Kategori hasMany Barang
+    public function barangs()
+    {
         return $this->hasMany(Barang::class);
     }
 }

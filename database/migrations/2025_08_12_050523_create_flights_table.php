@@ -11,8 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('ruangans', function (Blueprint $table) {
-            $table->string('lantai')->after('bangunan_id')->nullable();
+        Schema::create('flights', function (Blueprint $table) {
+            $table->id();
+            $table->timestamps();
         });
     }
 
@@ -21,8 +22,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('ruangans', function (Blueprint $table) {
-            $table->dropColumn('lantai');
-        });
+        Schema::dropIfExists('flights');
     }
 };

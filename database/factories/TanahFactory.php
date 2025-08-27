@@ -17,10 +17,10 @@ class TanahFactory extends Factory
     public function definition(): array
     {
         return [
-            'nama_tanah' => fake()->word(),
-            'kode_tanah' => fake()->unique()->word(),
-            'luas' => fake()->word(),
-            'no_sertifikat' => fake()->word(),
+            'nama_tanah' => $this->faker->word(),
+            'kode_tanah' => $this->faker->unique()->bothify('TNH-###'),
+            'luas' => $this->faker->numberBetween(100, 1000) . ' m2',
+            'no_sertifikat' => $this->faker->unique()->bothify('SRT-#####'),
         ];
     }
 }

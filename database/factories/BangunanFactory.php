@@ -2,7 +2,6 @@
 
 namespace Database\Factories;
 
-use App\Models\Tanah;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -18,9 +17,9 @@ class BangunanFactory extends Factory
     public function definition(): array
     {
         return [
-            'nama_bangunan' => fake()->word(),
-            'kode_bangunan' => fake()->unique()->word(),
-            'tanah_id' => Tanah::factory(),
+            'nama_bangunan' => $this->faker->word(),
+            'kode_bangunan' => $this->faker->unique()->bothify('BGN-###'),
+            'tanah_id' => \App\Models\Tanah::factory(), // relasi otomatis
         ];
     }
 }

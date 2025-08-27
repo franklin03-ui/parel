@@ -2,23 +2,26 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Tanah extends Model
 {
-    /** @use HasFactory<\Database\Factories\TanahFactory> */
     use HasFactory;
 
-    protected $table = 'tanahs';
+    protected $table = 'tanah';
+
     protected $fillable = [
-        'nama_tanah',
-        'kode_tanah',
-        'luas',
-        'no_sertifikat',
+    'nama_tanah',
+     'kode_tanah',
+     'luas', 
+     'no_sertifikat'
     ];
 
-    function bangunan() {
+    // Relasi: Tanah hasMany Bangunan
+    public function bangunan()
+    {
         return $this->hasMany(Bangunan::class);
     }
+
 }
