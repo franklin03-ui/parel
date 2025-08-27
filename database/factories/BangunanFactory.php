@@ -2,10 +2,11 @@
 
 namespace Database\Factories;
 
+use App\Models\Tanah;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\bangunan>
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Bangunan>
  */
 class BangunanFactory extends Factory
 {
@@ -17,7 +18,9 @@ class BangunanFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'nama_bangunan' => fake()->word(),
+            'kode_bangunan' => fake()->unique()->word(),
+            'tanah_id' => Tanah::factory(),
         ];
     }
 }
