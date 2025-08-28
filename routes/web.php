@@ -16,6 +16,10 @@ Route::get('/dashboard', function () {
 Route::get('/login', [AuthController::class, 'loginForm'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+Route::get('/', fn() => view('home'));
+Route::get('/about', fn() => view('about'));
+Route::get('/contact', fn() => view('contact'));
+
 // Route::get('/barang', function () {
 //     return view('data', [
 //         'title' => 'Barang',
