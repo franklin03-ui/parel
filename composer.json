@@ -1,4 +1,11 @@
 {
+    "autoload": {
+    "files": [
+        "app/Helpers/Helper.php",
+        "app/Helpers/LogActivity.php"
+    ]
+    },
+
     "$schema": "https://getcomposer.org/schema.json",
     "name": "laravel/laravel",
     "type": "project",

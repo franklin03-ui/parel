@@ -1,68 +1,125 @@
-@extends('layouts.app')
+@extends('layouts/layoutMaster')
 
-@section('title', 'Dashboard')
+@section('title', 'Dashboard Aset')
 
 @section('content')
-    <div class="row">
+<div class="container-xxl flex-grow-1 container-p-y">
 
-        <!-- Welcome Section -->
-        <div class="col-12 mb-4 mt-2">
-            <div class="card">
-                <div class="card-body">
-                    <h4 class="card-title">Selamat Datang, {{ Auth::user()->name }}</h4>
-                    <p class="card-text">Sistem Informasi Manajemen Aset</p>
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col">
+            <div class="card shadow-sm border-0">
+                <div class="card-body py-4">
+                    <h4 class="mb-1 fw-bold">Selamat Datang, {{ Auth::user()->name }}</h4>
+                    <p class="text-muted mb-0">Sistem Informasi Manajemen Aset</p>
                 </div>
             </div>
         </div>
+    </div>
 
-        <!-- Quick Stats -->
-        <div class="col-md-3 mb-4">
-            <div class="card bg-primary text-white">
-                <div class="card-body">
-                    <h5 class="card-title">Total Aset</h5>
-                    <h2 class="mb-0">{{ $totalAssets ?? 0 }}</h2>
+    <!-- Statistik Aset -->
+    <div class="row g-4">
+
+        <!-- Tanah -->
+        <div class="col-sm-6 col-md-4 col-lg-3">
+            <a href="{{ route('tanah.index') }}" class="text-decoration-none">
+                <div class="card h-100 shadow-sm border-0 hover-card">
+                    <div class="card-body d-flex align-items-center gap-3">
+                        <div class="icon-circle bg-primary text-white">
+                            <i class="ri-earth-fill"></i>
+                        </div>
+                        <div>
+                            <p class="text-muted mb-0">Tanah</p>
+                            <h3 class="fw-bold">{{ $totalTanah }}</h3>
+                        </div>
+                    </div>
                 </div>
-            </div>
+            </a>
         </div>
 
-        <div class="col-md-3 mb-4">
-            <div class="card bg-success text-white">
-                <div class="card-body">
-                    <h5 class="card-title">Aset Aktif</h5>
-                    <h2 class="mb-0">{{ $activeAssets ?? 0 }}</h2>
+        <!-- Ruangan -->
+        <div class="col-sm-6 col-md-4 col-lg-3">
+            <a href="{{ route('ruangan.index') }}" class="text-decoration-none">
+                <div class="card h-100 shadow-sm border-0 hover-card">
+                    <div class="card-body d-flex align-items-center gap-3">
+                        <div class="icon-circle bg-success text-white">
+                            <i class="ri-building-fill"></i>
+                        </div>
+                        <div>
+                            <p class="text-muted mb-0">Ruangan</p>
+                            <h3 class="fw-bold">{{ $totalRuangan }}</h3>
+                        </div>
+                    </div>
                 </div>
-            </div>
+            </a>
         </div>
 
-        <div class="col-md-3 mb-4">
-            <div class="card bg-warning text-white">
-                <div class="card-body">
-                    <h5 class="card-title">Maintenance</h5>
-                    <h2 class="mb-0">{{ $maintenanceAssets ?? 0 }}</h2>
+        <!-- Kategori -->
+        <div class="col-sm-6 col-md-4 col-lg-3">
+            <a href="{{ route('kategori.index') }}" class="text-decoration-none">
+                <div class="card h-100 shadow-sm border-0 hover-card">
+                    <div class="card-body d-flex align-items-center gap-3">
+                        <div class="icon-circle bg-warning text-white">
+                            <i class="ri-list-check"></i>
+                        </div>
+                        <div>
+                            <p class="text-muted mb-0">Kategori</p>
+                            <h3 class="fw-bold">{{ $totalKategori }}</h3>
+                        </div>
+                    </div>
                 </div>
-            </div>
+            </a>
         </div>
 
-        <div class="col-md-3 mb-4">
-            <div class="card bg-danger text-white">
-                <div class="card-body">
-                    <h5 class="card-title">Rusak</h5>
-                    <h2 class="mb-0">{{ $brokenAssets ?? 0 }}</h2>
+        <!-- Barang -->
+        <div class="col-sm-6 col-md-4 col-lg-3">
+            <a href="{{ route('barang.index') }}" class="text-decoration-none">
+                <div class="card h-100 shadow-sm border-0 hover-card">
+                    <div class="card-body d-flex align-items-center gap-3">
+                        <div class="icon-circle bg-danger text-white">
+                            <i class="ri-archive-fill"></i>
+                        </div>
+                        <div>
+                            <p class="text-muted mb-0">Barang</p>
+                            <h3 class="fw-bold">{{ $totalBarang }}</h3>
+                        </div>
+                    </div>
                 </div>
-            </div>
+            </a>
         </div>
 
-        <!-- Recent Activity -->
+        <!-- Bangunan -->
+        <div class="col-sm-6 col-md-4 col-lg-3">
+            <a href="{{ route('bangunan.index') }}" class="text-decoration-none">
+                <div class="card h-100 shadow-sm border-0 hover-card">
+                    <div class="card-body d-flex align-items-center gap-3">
+                        <div class="icon-circle bg-info text-white">
+                            <i class="ri-government-fill"></i>
+                        </div>
+                        <div>
+                            <p class="text-muted mb-0">Bangunan</p>
+                            <h3 class="fw-bold">{{ $totalBangunan }}</h3>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="row mt-5">
         <div class="col-12">
-            <div class="card">
-                <div class="card-header">
-                    <h5 class="card-title">Aktivitas Terakhir</h5>
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-light">
+                    <h5 class="card-title mb-0">Aktivitas Terakhir</h5>
                 </div>
                 <div class="card-body">
-                    @if (isset($recentActivities) && count($recentActivities) > 0)
+
+                    @if ($recentActivities->count())
                         <div class="table-responsive">
-                            <table class="table">
-                                <thead>
+                            <table class="table table-hover">
+                                <thead class="bg-light">
                                     <tr>
                                         <th>Tanggal</th>
                                         <th>Aktivitas</th>
@@ -71,30 +128,50 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    @forelse ($recentActivities as $activity)
+                                    @foreach ($recentActivities as $activity)
                                         <tr>
                                             <td>{{ $activity->created_at->format('d/m/Y H:i') }}</td>
                                             <td>{{ $activity->description }}</td>
                                             <td>{{ $activity->user->name }}</td>
-                                            <td>{{ $activity->status }}</td>
+                                            <td>
+                                                <span class="badge bg-primary">{{ $activity->status }}</span>
+                                            </td>
                                         </tr>
-                                    @empty
-                                        <div class="alert alert-info">Tidak ada aktifitas terbaru</div>
-                                    @endforelse
+                                    @endforeach
                                 </tbody>
                             </table>
                         </div>
                     @else
-                        <p class="text-center">Tidak ada aktivitas terbaru</p>
+                        <p class="text-center text-muted">Tidak ada aktivitas terbaru</p>
                     @endif
+
                 </div>
             </div>
         </div>
     </div>
+
+</div>
 @endsection
 
-@push('scripts')
-    <script>
-        // Add any custom JavaScript here
-    </script>
+@push('styles')
+<style>
+    .icon-circle {
+        width: 55px;
+        height: 55px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 28px;
+    }
+
+    .hover-card {
+        transition: 0.2s;
+    }
+
+    .hover-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 8px 22px rgba(0,0,0,0.12) !important;
+    }
+</style>
 @endpush

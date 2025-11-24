@@ -1,38 +1,65 @@
 <?php
-
-use App\Http\Controllers\AuthController;
+use App\Models\Barang;
+use App\Models\Kategori;
+use App\Models\Bangunan;
+use App\Models\Tanah;
+use App\Models\Ruangan;
+use App\Http\Controllers\BarangController;
+use App\Http\Controllers\UserCotroller;
+use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\TanahController;
-// use App\Models\Barang; ini dihapus
+use App\Http\Controllers\RuanganController;
+use App\Http\Controllers\BangunanController;
+use App\Http\Controllers\UserController;  
+use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('home', ['name' => 'Jane Doe']);
+    return view('auth.login');
 });
 
 Route::get('/dashboard', function () {
     return view('dashboard');
+})->name('dashboard');
+
+
+Route::get('/welcome', function () {
+    return view('welcome');
+})->name('welcome');
+
+
+Route::middleware('guest')->group(function () {
+    Route::get('/login', function () {
+        return view('auth.login');
+    })->name('login');
+    Route::post('/login', [App\Http\Controllers\AuthController::class, 'login'])->name('login.post');
+    Route::get('/register', function () {
+        return view('auth.register');
+    })->name('register');
+    Route::post('/register', [App\Http\Controllers\AuthController::class, 'register'])->name('register.post');
 });
+Route::get('/dashboard', function () {
+    return view('dashboard');
+})->middleware('auth')->name('dashboard');
 
-Route::get('/login', [AuthController::class, 'loginForm'])->name('login');
-Route::post('/login', [AuthController::class, 'login']);
-Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
-Route::get('/', fn() => view('home'));
-Route::get('/about', fn() => view('about'));
-Route::get('/contact', fn() => view('contact'));
+ 
+    // Route yang bisa diakses admin dan user
+    Route::middleware('auth')->group(function () {
+        Route::resource('/tanah', TanahController::class)->names('tanah');
+        Route::resource('/bangunan', BangunanController::class)->names('bangunan');
+        Route::resource('/ruangan', RuanganController::class)->names('ruangan');
+        Route::resource('/kategori', KategoriController::class)->names('kategori');
+        Route::resource('/barang', BarangController::class)->names('barang');
+    });
 
-// Route::get('/barang', function () {
-//     return view('data', [
-//         'title' => 'Barang',
-//         'items' => Barang::all(),
-//     ]);
-// });
+Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-// Ganti jadi ini!
-Route::get('/tanah', [TanahController::class, 'index'])->name('tanah.index');
-Route::get('/tanah/create', [TanahController::class, 'create'])->name('tanah.create');
-Route::post('/tanah', [TanahController::class, 'store'])->name('tanah.store');
-Route::get('/tanah/{id}/edit', [TanahController::class, 'edit'])->name('tanah.edit');
-Route::put('/tanah/{id}', [TanahController::class, 'update'])->name('tanah.update');
-Route::delete('/tanah/{id}', [TanahController::class, 'destroy'])->name('tanah.destroy');
+Route::resource('tanah', TanahController::class);
+Route::resource('ruangan', RuanganController::class);
+Route::resource('kategori', KategoriController::class);
+Route::resource('barang', BarangController::class);
+Route::resource('bangunan', BangunanController::class);
+ 
 
 
+Route::post('/logout', [App\Http\Controllers\AuthController::class, 'logout'])->name('logout');
