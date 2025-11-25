@@ -1,177 +1,131 @@
-@extends('layouts/layoutMaster')
+@extends('layouts.app')
 
-@section('title', 'Dashboard Aset')
+@section('title', 'Dashboard')
 
 @section('content')
-<div class="container-xxl flex-grow-1 container-p-y">
+<div class="container py-4">
 
-    <!-- Header -->
-    <div class="row mb-4">
-        <div class="col">
-            <div class="card shadow-sm border-0">
-                <div class="card-body py-4">
-                    <h4 class="mb-1 fw-bold">Selamat Datang, {{ Auth::user()->name }}</h4>
-                    <p class="text-muted mb-0">Sistem Informasi Manajemen Aset</p>
-                </div>
-            </div>
-        </div>
-    </div>
+    <h3 class="mb-4 fw-bold">Dashboard Aset</h3>
 
-    <!-- Statistik Aset -->
     <div class="row g-4">
 
-        <!-- Tanah -->
-        <div class="col-sm-6 col-md-4 col-lg-3">
-            <a href="{{ route('tanah.index') }}" class="text-decoration-none">
-                <div class="card h-100 shadow-sm border-0 hover-card">
-                    <div class="card-body d-flex align-items-center gap-3">
-                        <div class="icon-circle bg-primary text-white">
-                            <i class="ri-earth-fill"></i>
-                        </div>
-                        <div>
-                            <p class="text-muted mb-0">Tanah</p>
-                            <h3 class="fw-bold">{{ $totalTanah }}</h3>
-                        </div>
+        <!-- Card Tanah -->
+        <div class="col-md-4 col-lg-3">
+            <div class="card shadow border-0 dashboard-card">
+                <div class="card-body text-center">
+                    <div class="icon-box bg-gradient-tanah mb-3">
+                        <i class="bi bi-globe-americas"></i>
                     </div>
-                </div>
-            </a>
-        </div>
-
-        <!-- Ruangan -->
-        <div class="col-sm-6 col-md-4 col-lg-3">
-            <a href="{{ route('ruangan.index') }}" class="text-decoration-none">
-                <div class="card h-100 shadow-sm border-0 hover-card">
-                    <div class="card-body d-flex align-items-center gap-3">
-                        <div class="icon-circle bg-success text-white">
-                            <i class="ri-building-fill"></i>
-                        </div>
-                        <div>
-                            <p class="text-muted mb-0">Ruangan</p>
-                            <h3 class="fw-bold">{{ $totalRuangan }}</h3>
-                        </div>
-                    </div>
-                </div>
-            </a>
-        </div>
-
-        <!-- Kategori -->
-        <div class="col-sm-6 col-md-4 col-lg-3">
-            <a href="{{ route('kategori.index') }}" class="text-decoration-none">
-                <div class="card h-100 shadow-sm border-0 hover-card">
-                    <div class="card-body d-flex align-items-center gap-3">
-                        <div class="icon-circle bg-warning text-white">
-                            <i class="ri-list-check"></i>
-                        </div>
-                        <div>
-                            <p class="text-muted mb-0">Kategori</p>
-                            <h3 class="fw-bold">{{ $totalKategori }}</h3>
-                        </div>
-                    </div>
-                </div>
-            </a>
-        </div>
-
-        <!-- Barang -->
-        <div class="col-sm-6 col-md-4 col-lg-3">
-            <a href="{{ route('barang.index') }}" class="text-decoration-none">
-                <div class="card h-100 shadow-sm border-0 hover-card">
-                    <div class="card-body d-flex align-items-center gap-3">
-                        <div class="icon-circle bg-danger text-white">
-                            <i class="ri-archive-fill"></i>
-                        </div>
-                        <div>
-                            <p class="text-muted mb-0">Barang</p>
-                            <h3 class="fw-bold">{{ $totalBarang }}</h3>
-                        </div>
-                    </div>
-                </div>
-            </a>
-        </div>
-
-        <!-- Bangunan -->
-        <div class="col-sm-6 col-md-4 col-lg-3">
-            <a href="{{ route('bangunan.index') }}" class="text-decoration-none">
-                <div class="card h-100 shadow-sm border-0 hover-card">
-                    <div class="card-body d-flex align-items-center gap-3">
-                        <div class="icon-circle bg-info text-white">
-                            <i class="ri-government-fill"></i>
-                        </div>
-                        <div>
-                            <p class="text-muted mb-0">Bangunan</p>
-                            <h3 class="fw-bold">{{ $totalBangunan }}</h3>
-                        </div>
-                    </div>
-                </div>
-            </a>
-        </div>
-
-    </div>
-
-    <!-- Recent Activity -->
-    <div class="row mt-5">
-        <div class="col-12">
-            <div class="card shadow-sm border-0">
-                <div class="card-header bg-light">
-                    <h5 class="card-title mb-0">Aktivitas Terakhir</h5>
-                </div>
-                <div class="card-body">
-
-                    @if ($recentActivities->count())
-                        <div class="table-responsive">
-                            <table class="table table-hover">
-                                <thead class="bg-light">
-                                    <tr>
-                                        <th>Tanggal</th>
-                                        <th>Aktivitas</th>
-                                        <th>User</th>
-                                        <th>Status</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @foreach ($recentActivities as $activity)
-                                        <tr>
-                                            <td>{{ $activity->created_at->format('d/m/Y H:i') }}</td>
-                                            <td>{{ $activity->description }}</td>
-                                            <td>{{ $activity->user->name }}</td>
-                                            <td>
-                                                <span class="badge bg-primary">{{ $activity->status }}</span>
-                                            </td>
-                                        </tr>
-                                    @endforeach
-                                </tbody>
-                            </table>
-                        </div>
-                    @else
-                        <p class="text-center text-muted">Tidak ada aktivitas terbaru</p>
-                    @endif
-
+                    <h5 class="fw-bold">Tanah</h5>
+                    <p class="text-muted">Data aset tanah</p>
+                    <a href="{{ url('/tanah') }}" class="btn btn-outline-primary btn-sm mt-2">Lihat</a>
                 </div>
             </div>
         </div>
+
+        <!-- Card Barang -->
+        <div class="col-md-4 col-lg-3">
+            <div class="card shadow border-0 dashboard-card">
+                <div class="card-body text-center">
+                    <div class="icon-box bg-gradient-barang mb-3">
+                        <i class="bi bi-box-seam"></i>
+                    </div>
+                    <h5 class="fw-bold">Barang</h5>
+                    <p class="text-muted">Manajemen aset barang</p>
+                    <a href="{{ url('/barang') }}" class="btn btn-outline-primary btn-sm mt-2">Lihat</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card Bangunan -->
+        <div class="col-md-4 col-lg-3">
+            <div class="card shadow border-0 dashboard-card">
+                <div class="card-body text-center">
+                    <div class="icon-box bg-gradient-bangunan mb-3">
+                        <i class="bi bi-building"></i>
+                    </div>
+                    <h5 class="fw-bold">Bangunan</h5>
+                    <p class="text-muted">Informasi bangunan</p>
+                    <a href="{{ url('/bangunan') }}" class="btn btn-outline-primary btn-sm mt-2">Lihat</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card Ruangan -->
+        <div class="col-md-4 col-lg-3">
+            <div class="card shadow border-0 dashboard-card">
+                <div class="card-body text-center">
+                    <div class="icon-box bg-gradient-ruangan mb-3">
+                        <i class="bi bi-door-open"></i>
+                    </div>
+                    <h5 class="fw-bold">Ruangan</h5>
+                    <p class="text-muted">Daftar ruangan aset</p>
+                    <a href="{{ url('/ruangan') }}" class="btn btn-outline-primary btn-sm mt-2">Lihat</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card Kategori -->
+        <div class="col-md-4 col-lg-3">
+            <div class="card shadow border-0 dashboard-card">
+                <div class="card-body text-center">
+                    <div class="icon-box bg-gradient-kategori mb-3">
+                        <i class="bi bi-tags"></i>
+                    </div>
+                    <h5 class="fw-bold">Kategori</h5>
+                    <p class="text-muted">Kategori aset</p>
+                    <a href="{{ url('/kategori') }}" class="btn btn-outline-primary btn-sm mt-2">Lihat</a>
+                </div>
+            </div>
+        </div>
+
     </div>
-
 </div>
-@endsection
 
-@push('styles')
+
+
+{{-- STYLE TAMBAHAN --}}
 <style>
-    .icon-circle {
-        width: 55px;
-        height: 55px;
-        border-radius: 50%;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        font-size: 28px;
+    .dashboard-card {
+        border-radius: 18px;
+        transition: 0.3s;
     }
 
-    .hover-card {
-        transition: 0.2s;
-    }
-
-    .hover-card:hover {
+    .dashboard-card:hover {
         transform: translateY(-6px);
-        box-shadow: 0 8px 22px rgba(0,0,0,0.12) !important;
+        box-shadow: 0 10px 22px rgba(0, 0, 0, 0.15);
+    }
+
+    .icon-box {
+        width: 70px;
+        height: 70px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+        color: white;
+        margin: 0 auto;
+    }
+
+    .bg-gradient-tanah {
+        background: linear-gradient(135deg, #a06c26, #c9974f);
+    }
+
+    .bg-gradient-barang {
+        background: linear-gradient(135deg, #0057e7, #4aa8ff);
+    }
+
+    .bg-gradient-bangunan {
+        background: linear-gradient(135deg, #6a1b9a, #ba68c8);
+    }
+
+    .bg-gradient-ruangan {
+        background: linear-gradient(135deg, #00695c, #4db6ac);
+    }
+
+    .bg-gradient-kategori {
+        background: linear-gradient(135deg, #d84315, #ff8a50);
     }
 </style>
-@endpush
+@endsection
