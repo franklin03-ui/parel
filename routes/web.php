@@ -1,65 +1,48 @@
 <?php
-use App\Models\Barang;
-use App\Models\Kategori;
-use App\Models\Bangunan;
-use App\Models\Tanah;
-use App\Models\Ruangan;
-use App\Http\Controllers\BarangController;
-use App\Http\Controllers\UserCotroller;
-use App\Http\Controllers\KategoriController;
-use App\Http\Controllers\TanahController;
-use App\Http\Controllers\RuanganController;
-use App\Http\Controllers\BangunanController;
-use App\Http\Controllers\UserController;  
-use App\Http\Controllers\DashboardController;
-use Illuminate\Support\Facades\Route;
 
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\TanahController;
+use App\Http\Controllers\BangunanController;
+use App\Http\Controllers\RuanganController;
+use App\Http\Controllers\KategoriController;
+use App\Http\Controllers\BarangController;
+
+// Default halaman login
 Route::get('/', function () {
     return view('auth.login');
 });
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->name('dashboard');
-
-
-Route::get('/welcome', function () {
-    return view('welcome');
-})->name('welcome');
-
-
+// AUTH (login & register)
 Route::middleware('guest')->group(function () {
     Route::get('/login', function () {
         return view('auth.login');
     })->name('login');
-    Route::post('/login', [App\Http\Controllers\AuthController::class, 'login'])->name('login.post');
-    Route::get('/register', function () {
-        return view('auth.register');
-    })->name('register');
-    Route::post('/register', [App\Http\Controllers\AuthController::class, 'register'])->name('register.post');
+
+    Route::post('/login', [AuthController::class, 'login'])->name('login.post');
+
+
+
+    Route::post('/register', [AuthController::class, 'register'])->name('register.post');
 });
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware('auth')->name('dashboard');
 
- 
-    // Route yang bisa diakses admin dan user
-    Route::middleware('auth')->group(function () {
-        Route::resource('/tanah', TanahController::class)->names('tanah');
-        Route::resource('/bangunan', BangunanController::class)->names('bangunan');
-        Route::resource('/ruangan', RuanganController::class)->names('ruangan');
-        Route::resource('/kategori', KategoriController::class)->names('kategori');
-        Route::resource('/barang', BarangController::class)->names('barang');
-    });
+// Dashboard
+Route::get('/dashboard', [DashboardController::class, 'index'])
+    ->middleware('auth')
+    ->name('dashboard');
 
-Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+// Hanya user login yang bisa akses CRUD
+Route::middleware('auth')->group(function () {
 
-Route::resource('tanah', TanahController::class);
-Route::resource('ruangan', RuanganController::class);
-Route::resource('kategori', KategoriController::class);
-Route::resource('barang', BarangController::class);
-Route::resource('bangunan', BangunanController::class);
- 
+    Route::resource('/tanah', TanahController::class)->names('tanah');
+    Route::resource('/bangunan', BangunanController::class)->names('bangunan');
+    Route::resource('/ruangan', RuanganController::class)->names('ruangan');
+    Route::resource('/kategori', KategoriController::class)->names('kategori');
+    Route::resource('/barang', BarangController::class)->names('barang');
 
+});
 
-Route::post('/logout', [App\Http\Controllers\AuthController::class, 'logout'])->name('logout');
+// Logout
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+

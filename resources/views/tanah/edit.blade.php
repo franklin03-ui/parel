@@ -32,6 +32,26 @@
                     @enderror
                 </div>
 
+                  <div class="mb-3">
+                    <label for="luas" class="form-label">Luas</label>
+                    <input type="text" name="luas" id="luas"
+                           value="{{ old('luas', $tanah->luas) }}"
+                           class="form-control @error('luas') is-invalid @enderror">
+                    @error('luas')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                </div>
+
+                     <div class="mb-3">
+                    <label for="no_sertifikat" class="form-label">No Sertifikat</label>
+                    <input type="text" name="no_sertifikat" id="no_sertifikat"
+                           value="{{ old('no_sertifikat', $tanah->no_sertifikat) }}"
+                           class="form-control @error('no_sertifikat') is-invalid @enderror">
+                    @error('no_sertifikat')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                </div>
+
                 <div class="text-end">
                     <button class="btn btn-success me-2" type="submit">SIMPAN</button>
                     <button type="button" class="btn btn-danger"

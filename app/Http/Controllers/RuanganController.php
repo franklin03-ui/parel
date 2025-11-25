@@ -23,8 +23,6 @@ class RuanganController extends Controller
         $validated = $request->validate([
             'nama_ruangan' => 'required|string',
             'kode_ruangan' => 'required|string',
-            //'luas' => 'required|string',
-            'bangunan_id' => 'required|string',
         ]);
 
         Ruangan::create($validated);
@@ -48,7 +46,6 @@ class RuanganController extends Controller
         $validated = $request->validate([
             'nama_ruangan' => 'required|string',
             'kode_ruangan' => 'required|string',
-            'bangunan_id' => 'required|string',
         ]);
 
         $ruangan = Ruangan::findOrFail($id);
