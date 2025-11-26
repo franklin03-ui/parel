@@ -9,40 +9,51 @@ use App\Http\Controllers\RuanganController;
 use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\BarangController;
 
-// Default halaman login
+// ============================
+// DEFAULT REDIRECT KE LOGIN
+// ============================
 Route::get('/', function () {
-    return view('auth.login');
+    return redirect()->route('login');
 });
 
-// AUTH (login & register)
+// ============================
+// AUTH (LOGIN & REGISTER) UNTUK GUEST
+// ============================
 Route::middleware('guest')->group(function () {
+
     Route::get('/login', function () {
         return view('auth.login');
     })->name('login');
 
-    Route::post('/login', [AuthController::class, 'login'])->name('login.post');
+    Route::post('/login', [AuthController::class, 'login'])
+        ->name('login.post');
 
-
-
-    Route::post('/register', [AuthController::class, 'register'])->name('register.post');
+    Route::post('/register', [AuthController::class, 'register'])
+        ->name('register.post');
 });
 
-// Dashboard
+// ============================
+// DASHBOARD HANYA UNTUK USER LOGIN
+// ============================
 Route::get('/dashboard', [DashboardController::class, 'index'])
     ->middleware('auth')
     ->name('dashboard');
 
-// Hanya user login yang bisa akses CRUD
+// ============================
+// CRUD ASEST – HANYA LOGIN
+// ============================
 Route::middleware('auth')->group(function () {
 
-    Route::resource('/tanah', TanahController::class)->names('tanah');
-    Route::resource('/bangunan', BangunanController::class)->names('bangunan');
-    Route::resource('/ruangan', RuanganController::class)->names('ruangan');
-    Route::resource('/kategori', KategoriController::class)->names('kategori');
-    Route::resource('/barang', BarangController::class)->names('barang');
-
+    Route::resource('tanah', TanahController::class);
+    Route::resource('bangunan', BangunanController::class);
+    Route::resource('ruangan', RuanganController::class);
+    Route::resource('kategori', KategoriController::class);
+    Route::resource('barang', BarangController::class);
 });
 
-// Logout
-Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
-
+// ============================
+// LOGOUT
+// ============================
+Route::post('/logout', [AuthController::class, 'logout'])
+    ->middleware('auth')
+    ->name('logout');
