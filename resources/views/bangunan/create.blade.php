@@ -28,6 +28,16 @@
                             </div>
 
                             <!-- Tanah -->
+                              <div class="mb-3">
+    <label for="tanah_id" class="form-label">Tanah</label>
+    <select name="tanah_id" id="tanah_id" class="form-control" required>
+        <option value="">-- Pilih Tanah --</option>
+        @foreach ($tanah as $t)
+            <option value="{{ $t->id }}">{{ $t->nama_tanah }} ({{ $t->kode_tanah }})</option>
+        @endforeach
+    </select>
+</div>
+
                         
 
                             <!-- Tombol -->

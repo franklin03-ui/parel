@@ -22,7 +22,6 @@
                     <th scope="col">Ruangan ID</th>
                     <th scope="col">Tahun Pengadaan</th>
                     <th scope="col">Sumber Dana</th>
-                    <th scope="col">Jumlah</th>
                     <th scope="col">Kondisi</th>
                     <th scope="col">Aksi</th>
                 </tr>
@@ -37,7 +36,6 @@
                         <td>{{ $item->ruangan_id }}</td>
                         <td>{{ $item->tahun_pengadaan }}</td>
                         <td>{{ $item->sumber_dana }}</td>
-                        <td>{{ $item->jumlah }}</td>
                         <td>{{ $item->kondisi }}</td>
                         <td class="d-flex justify-content-center gap-2">
                             <a href="{{ route('barang.edit', $item->id) }}" class="btn btn-sm btn-outline-success">

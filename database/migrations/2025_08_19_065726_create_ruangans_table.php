@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('kode_ruangan')->unique();
             $table->string('nama_ruangan');
             $table->foreignId('bangunan_id')->constrained('bangunan')->onDelete('cascade');
+            $table->integer('lantai')->nullable();
             $table->timestamps();
         });
     }

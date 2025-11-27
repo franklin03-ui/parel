@@ -1,36 +1,68 @@
 @extends('layouts.app')
 
-@section('title', 'Tambah Data Ruangan')
-
 @section('content')
-    <div class="card m-4">
-        <div class="card-header">
-            <h2 class="card-title text-center">Tambah Data</h2>
-        </div>
-        <div class="card-body">
-            <form action="{{ route('ruangan.store') }}" method="post">
-                @csrf
-                <div class="mb-2">
-                    <label for="inputNamaRuangan" class="form-label">Nama Ruangan</label>
-                    <input type="text" name="nama_ruangan" id="inputNamaRuangan" value="{{ old('nama_ruangan') }}"
-                        class="form-control">
-                </div>
-                <div class="mb-2">
-                    <label for="inputKodeRuangan" class="form-label">Kode Ruangan</label>
-                    <input type="text" name="kode_ruangan" id="inputKodeRuangan" value="{{ old('kode_ruangan') }}"
-                        class="form-control">
-                </div>
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-md-8 d-flex justify-content-center align-items-start" style="margin-top: 80px;">
+                <div class="card shadow w-100">
 
-                <div class="mb-2">
-                    <label for="inputNoBangunan" class="form-label">Bangunan</label>
-                    <input type="text" name="bangunan_id" id="inputNoBangunan" value="{{ old('bangunan_id') }}"
-                        class="form-control">
+                    <!-- HEADER -->
+                    <div class="card-header bg-success text-white">
+                        <h4 class="mb-0 text-center">Input Ruangan</h4>
+                    </div>
+
+                    <div class="card-body">
+                        <form action="{{ route('ruangan.store') }}" method="post">
+                            @csrf
+
+                            <!-- Nama Ruangan -->
+                            <div class="mb-3">
+                                <label for="nama_ruangan" class="form-label">Nama Ruangan</label>
+                                <input type="text" name="nama_ruangan" class="form-control" id="nama_ruangan"
+                                       required>
+                            </div>
+
+                            <!-- Kode Ruangan -->
+                            <div class="mb-3">
+                                <label for="kode_ruangan" class="form-label">Kode Ruangan</label>
+                                <input type="text" name="kode_ruangan" class="form-control" id="kode_ruangan"
+                                       required>
+                            </div>
+
+                            <!-- Bangunan -->
+                            <div class="mb-3">
+                                <label for="bangunan_id" class="form-label">Bangunan</label>
+                                <select name="bangunan_id" id="bangunan_id" class="form-control" required>
+                                    <option value="">-- Pilih Bangunan --</option>
+                                    @foreach ($bangunan as $b)
+                                        <option value="{{ $b->id }}">
+                                            {{ $b->nama_bangunan }} ({{ $b->kode_bangunan }})
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+
+                            <!-- Lantai -->
+                            <div class="mb-3">
+                                <label for="lantai" class="form-label">Lantai</label>
+                                <input type="number" name="lantai" class="form-control" id="lantai">
+                            </div>
+
+                            <!-- Tombol -->
+                            <div class="d-flex justify-content-end">
+                                <button class="btn btn-success me-2" type="submit">Simpan</button>
+
+                                <button type="button" class="btn btn-danger"
+                                        onclick="window.location='{{ route('ruangan.index') }}'">
+                                    BATAL
+                                </button>
+                            </div>
+
+                        </form>
+                    </div>
+
                 </div>
-                <div class="mb-2">
-                    <button type="submit" class="btn btn-success me-2">Submit</button>
-                    <button type="reset" class="btn btn-outline-secondary me-2">Batal</button>
-                </div>
-            </form>
+            </div>
         </div>
     </div>
 @endsection

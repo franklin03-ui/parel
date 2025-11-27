@@ -16,8 +16,9 @@ class BangunanController extends Controller
 
     public function create()
     {
-        $tanahList = Tanah::all();
-        return view('bangunan.create', compact('tanahList'));
+        $tanah = Tanah::all();
+        return view('bangunan.create', compact('tanah'));
+
     }
 
     public function store(Request $request)
@@ -35,9 +36,9 @@ class BangunanController extends Controller
     public function edit(string $id)
     {
         $bangunan = Bangunan::findOrFail($id);
-        $tanahList = Tanah::all();
+        $tanah = Tanah::all();
 
-        return view('bangunan.edit', compact('bangunan', 'tanahList'));
+        return view('bangunan.edit', compact('bangunan', 'tanah'));
     }
 
     public function update(Request $request, string $id)

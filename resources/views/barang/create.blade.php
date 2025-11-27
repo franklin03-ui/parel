@@ -72,10 +72,6 @@
                             <input type="text" name="sumber_dana" class="form-control shadow-sm">
                         </div>
 
-                        <div class="mb-3">
-                            <label class="form-label">Jumlah</label>
-                            <input type="number" name="jumlah" class="form-control shadow-sm">
-                        </div>
 
                         <div class="mb-3">
                             <label class="form-label">Kondisi</label>

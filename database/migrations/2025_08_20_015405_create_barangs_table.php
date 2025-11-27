@@ -14,13 +14,25 @@ return new class extends Migration
         Schema::create('barang', function (Blueprint $table) {
             $table->id();
             $table->string('nama_barang');
-            $table->string('kode_inventaris');
+            $table->string('kode_inventaris')->unique();
+
+            // Foreign key
             $table->unsignedBigInteger('kategori_id');
             $table->unsignedBigInteger('ruangan_id');
+
             $table->integer('tahun_pengadaan');
             $table->string('sumber_dana');
             $table->string('kondisi');
             $table->timestamps();
+
+            // Tambahkan relasi FK
+            $table->foreign('kategori_id')
+                  ->references('id')->on('kategori')
+                  ->onDelete('cascade');
+
+            $table->foreign('ruangan_id')
+                  ->references('id')->on('ruangan')
+                  ->onDelete('cascade');
         });
     }
 
@@ -29,6 +41,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('barangs');
+        Schema::dropIfExists('barang');
     }
 };

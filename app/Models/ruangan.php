@@ -7,22 +7,25 @@ use Illuminate\Database\Eloquent\Model;
 
 class Ruangan extends Model
 {
-    /** @use HasFactory<\Database\Factories\RuanganFactory> */
     use HasFactory;
 
     protected $table = 'ruangan';
 
     protected $fillable = [
-        'nama_ruangan',
-        'kode_ruangan',
-        'bangunan_id',
+         'kode_ruangan',
+         'nama_ruangan',
+         'bangunan_id',
+         'lantai',
     ];
 
-    function bangunan(){
-        return $this->belongsTo(Bangunan::class);
+    // jika nama model Bangunan ada di App\Models\Bangunan
+    public function bangunan()
+    {
+        return $this->belongsTo(Bangunan::class, 'bangunan_id');
     }
 
-    function barang() {
+    public function barang()
+    {
         return $this->hasMany(Barang::class);
     }
 }
