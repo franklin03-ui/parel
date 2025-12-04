@@ -12,6 +12,7 @@ class BangunanController extends Controller
     {
         $bangunan = Bangunan::all();
         return view('bangunan.index', ['items' => $bangunan]);
+        // mantap
     }
 
     public function create()
