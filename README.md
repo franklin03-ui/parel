@@ -1,4 +1,4 @@
-# Projek Nopal - Sistem Manajemen Aset
+# Projek Parel - Sistem Manajemen Aset
 
 ## 📋 Deskripsi Proyek
 
@@ -115,7 +115,7 @@ projek-nopal/
 
 ## 📸 Screenshot/Demo
 
-*(Tambahkan screenshot hasil aplikasi di sini)*
+
 
 ## 👤 Author
 
