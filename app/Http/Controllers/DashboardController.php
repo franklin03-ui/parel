@@ -18,7 +18,7 @@ class DashboardController extends Controller
             'totalKategori' => Kategori::count(),
             'totalBarang' => Barang::count(),
             'totalBangunan' => Bangunan::count(),
-            'recentActivities' => ActivityLog::latest()->take(10)->get(),
+            'recentActivities' => []
         ]);
     }
 }

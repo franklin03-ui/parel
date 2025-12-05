@@ -1,217 +1,173 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title')</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>@yield('title') - SIMASET</title>
 
-    {{-- Bootstrap --}}
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+{{-- Bootstrap --}}
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    {{-- Icons --}}
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+{{-- Icons --}}
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
 
-    {{-- Google Font --}}
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
+<style>
+/* DARK MODE HITAM */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #0d0d0d;
+    color: #f5f5f5;
+    transition: all 0.3s;
+}
 
-    <style>
-        body {
-            font-family: 'Poppins', sans-serif;
-            background: linear-gradient(to bottom right, #f0f4ff, #f9fbff);
-        }
+/* TOP NAVBAR */
+.navbar-top {
+    background-color: #1a1a1a;
+    padding: 0.5rem 1rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
 
-        /* SIDEBAR */
-        .sidebar {
-            height: 100vh;
-            width: 260px;
-            position: fixed;
-            top: 0;
-            left: 0;
-            background: rgba(13, 110, 253, 0.93);
-            backdrop-filter: blur(10px);
-            color: #fff;
-            padding-top: 35px;
-            border-radius: 0 22px 22px 0;
-            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.15);
-        }
+.navbar-top .navbar-brand,
+.navbar-top .nav-link {
+    color: #f5f5f5;
+    font-weight: 500;
+}
 
-        .sidebar .brand {
-            font-size: 1.8rem;
-            font-weight: 700;
-            text-align: center;
-            margin-bottom: 35px;
-            letter-spacing: 1.2px;
-        }
+.navbar-top .nav-link:hover,
+.navbar-top .nav-link.active {
+    color: #ff4d4d; /* Merah untuk link aktif */
+}
 
-        .sidebar .nav-link {
-            color: #f1f1f1;
-            font-weight: 500;
-            padding: 12px 24px;
-            border-radius: 12px;
-            margin: 8px 18px;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            font-size: 0.95rem;
-            letter-spacing: 0.3px;
-        }
+/* Dropdown & Profile */
+.navbar-top .dropdown-menu {
+    background-color: #1a1a1a;
+    color: #f5f5f5;
+}
 
-        .sidebar .nav-link:hover,
-        .sidebar .nav-link.active {
-            background: rgba(255, 255, 255, 0.28);
-            color: #fff;
-            transform: translateX(7px);
-            box-shadow: 0 4px 10px rgba(255, 255, 255, 0.18);
-        }
+.navbar-top .dropdown-menu a {
+    color: #f5f5f5;
+}
 
-        .sidebar button.nav-link {
-            margin-top: 40px;
-            color: #ffe8a6 !important;
-        }
+.navbar-top .dropdown-menu a:hover {
+    background-color: #ff4d4d;
+    color: #fff;
+}
 
-        /* CONTENT */
-        .main-content {
-            margin-left: 260px;
-            padding: 35px;
-        }
+/* MAIN CONTENT */
+.main-content {
+    padding: 2rem 1rem;
+}
 
-        /* TOPBAR */
-        .topbar {
-            background: #ffffffcc;
-            backdrop-filter: blur(10px);
-            padding: 16px 26px;
-            margin-bottom: 24px;
-            border-radius: 16px;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
-        }
+/* Cards */
+.card {
+    border-radius: 12px;
+    border: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    background-color: #1a1a1a;
+    color: #f5f5f5;
+    transition: 0.3s ease;
+}
 
-        .topbar h4 {
-            font-weight: 600;
-            margin-bottom: 0;
-        }
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.7);
+}
 
-        .topbar .profile-icon {
-            font-size: 2.2rem;
-            color: #0d6efd;
-        }
+/* Tombol Tambah / Aksi */
+.btn-primary {
+    background-color: #ff4d4d;
+    border-color: #ff4d4d;
+}
 
-        /* Cards */
-        .card {
-            border-radius: 20px;
-            border: none;
-            box-shadow: 0 10px 22px rgba(0, 0, 0, 0.06);
-            transition: 0.28s ease;
-        }
+.btn-primary:hover {
+    background-color: #e60000;
+    border-color: #e60000;
+}
 
-        .card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 16px 26px rgba(0, 0, 0, 0.12);
-        }
+/* Links CRUD */
+a.text-danger {
+    color: #ff4d4d;
+}
 
-        html {
-            scroll-behavior: smooth;
-        }
-    </style>
+a.text-danger:hover {
+    color: #e60000;
+}
+</style>
 </head>
-
 <body>
 
-   <div class="sidebar">
+{{-- NAVBAR ATAS --}}
+<nav class="navbar navbar-expand-lg navbar-top fixed-top">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="{{ url('/dashboard') }}">
+            <i class="bi bi-boxes"></i> SIMASET
+        </a>
+        <button class="navbar-toggler text-light" type="button" data-bs-toggle="collapse" data-bs-target="#topNav">
+            <i class="bi bi-list"></i>
+        </button>
 
-    <div class="brand">
-        <i class="bi bi-boxes"></i> SIMASET
+        <div class="collapse navbar-collapse" id="topNav">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->is('dashboard') ? 'active' : '' }}" href="{{ url('/dashboard') }}">
+                        Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->is('tanah*') ? 'active' : '' }}" href="{{ route('tanah.index') }}">
+                        Tanah
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->is('bangunan*') ? 'active' : '' }}" href="{{ route('bangunan.index') }}">
+                        Bangunan
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->is('ruangan*') ? 'active' : '' }}" href="{{ route('ruangan.index') }}">
+                        Ruangan
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->is('kategori*') ? 'active' : '' }}" href="{{ route('kategori.index') }}">
+                        Kategori
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->is('barang*') ? 'active' : '' }}" href="{{ route('barang.index') }}">
+                        Barang
+                    </a>
+                </li>
+            </ul>
+
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                @auth
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="bi bi-person-circle"></i> {{ Auth::user()->name ?? 'Admin' }}
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li>
+                            <form action="{{ route('logout') }}" method="POST" class="m-0 p-0">
+                                @csrf
+                                <button class="dropdown-item" type="submit">Logout</button>
+                            </form>
+                        </li>
+                    </ul>
+                </li>
+                @endauth
+            </ul>
+        </div>
     </div>
+</nav>
 
-    {{-- Jika belum login: semua menu disabled --}}
-    @guest
-
-        <div class="nav-link disabled-link">
-            <i class="bi bi-speedometer2"></i> Dashboard
-        </div>
-
-        <div class="nav-link disabled-link">
-            <i class="bi bi-globe-americas"></i> Tanah
-        </div>
-
-        <div class="nav-link disabled-link">
-            <i class="bi bi-box-seam"></i> Barang
-        </div>
-
-        <div class="nav-link disabled-link">
-            <i class="bi bi-building"></i> Bangunan
-        </div>
-
-        <div class="nav-link disabled-link">
-            <i class="bi bi-door-open"></i> Ruangan
-        </div>
-
-        <div class="nav-link disabled-link">
-            <i class="bi bi-tags"></i> Kategori
-        </div>
-
-        <a href="{{ route('login') }}" class="nav-link text-warning">
-            <i class="bi bi-box-arrow-in-right"></i> Login
-        </a>
-
-    @endguest
-
-    {{-- Jika sudah login --}}
-    @auth
-
-        <a href="{{ url('/dashboard') }}" class="nav-link {{ request()->is('dashboard') ? 'active' : '' }}">
-            <i class="bi bi-speedometer2"></i> Dashboard
-        </a>
-
-        <a href="{{ route('tanah.index') }}" class="nav-link {{ request()->is('tanah*') ? 'active' : '' }}">
-            <i class="bi bi-globe-americas"></i> Tanah
-        </a>
-
-        <a href="{{ route('barang.index') }}" class="nav-link {{ request()->is('barang*') ? 'active' : '' }}">
-            <i class="bi bi-box-seam"></i> Barang
-        </a>
-
-        <a href="{{ route('bangunan.index') }}" class="nav-link {{ request()->is('bangunan*') ? 'active' : '' }}">
-            <i class="bi bi-building"></i> Bangunan
-        </a>
-
-        <a href="{{ route('ruangan.index') }}" class="nav-link {{ request()->is('ruangan*') ? 'active' : '' }}">
-            <i class="bi bi-door-open"></i> Ruangan
-        </a>
-
-        <a href="{{ route('kategori.index') }}" class="nav-link {{ request()->is('kategori*') ? 'active' : '' }}">
-            <i class="bi bi-tags"></i> Kategori
-        </a>
-
-        <form action="{{ route('logout') }}" method="POST" class="d-inline">
-            @csrf
-            <button type="submit" class="nav-link text-warning border-0 bg-transparent w-100 text-start">
-                <i class="bi bi-box-arrow-right"></i> Logout
-            </button>
-        </form>
-
-    @endauth
-
+{{-- MAIN CONTENT --}}
+<div class="main-content" style="margin-top: 70px;">
+    @yield('content')
 </div>
 
-    {{-- MAIN CONTENT --}}
-    <div class="main-content">
-
-        {{-- TOPBAR --}}
-        <div class="topbar d-flex justify-content-between align-items-center">
-            <h4>@yield('title')</h4>
-            <i class="bi bi-person-circle profile-icon"></i>
-        </div>
-
-        @yield('content')
-
-    </div>
-
-    {{-- Bootstrap JS --}}
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+{{-- Bootstrap JS --}}
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
-
 </html>
